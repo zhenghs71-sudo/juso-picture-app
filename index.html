@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- iPhone 화면에 꽉 차게, 확대 금지 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <!-- PWA: 홈 화면에서 앱처럼 실행 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="현장사진">
+  <meta name="theme-color" content="#0f0f1a">
+
+  <!-- PWA 매니페스트 연결 -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- iOS 홈 화면 아이콘 (icon.png 파일이 있으면 사용됨) -->
+  <link rel="apple-touch-icon" href="icon.png">
+
+  <link rel="stylesheet" href="style.css">
+  <title>현장사진</title>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── 헤더 ── -->
+  <header class="header">
+    <h1>📸 현장사진</h1>
+    <p class="subtitle">GPS 위치가 새겨지는 현장 사진</p>
+  </header>
+
+  <!-- ── 메인 ── -->
+  <main class="main">
+
+    <!-- 상태 메시지 (info / success / error / warning 클래스 교체) -->
+    <div id="status" class="status status--info">
+      카메라 버튼을 눌러 사진을 촬영하세요
+    </div>
+
+    <!-- ── 촬영/선택 버튼 영역 ── -->
+    <div class="btn-group" id="captureSection">
+      <button class="btn btn--primary btn--large" id="captureBtn">
+        📷&nbsp; 카메라로 촬영
+      </button>
+      <button class="btn btn--secondary" id="galleryBtn">
+        🖼️&nbsp; 갤러리에서 선택
+      </button>
+    </div>
+
+    <!-- 카메라 촬영용 input (후면 카메라, 화면에서 숨김) -->
+    <input type="file" id="cameraInput"
+           accept="image/*" capture="environment"
+           style="display:none">
+    <!-- 갤러리 선택용 input (capture 속성 없음, 화면에서 숨김) -->
+    <input type="file" id="galleryInput"
+           accept="image/*"
+           style="display:none">
+
+    <!-- ── 미리보기 영역 (사진 선택 전에는 숨김) ── -->
+    <div id="previewSection" class="preview-section hidden">
+
+      <!-- 오버레이가 합성된 캔버스 이미지 -->
+      <div class="canvas-wrapper">
+        <canvas id="photoCanvas"></canvas>
+      </div>
+
+      <!-- 텍스트로도 확인할 수 있는 정보 박스 -->
+      <div class="info-box">
+        <div class="info-row">
+          <span class="info-label">📅 촬영일시</span>
+          <span class="info-value" id="infoDate">-</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">📍 주소</span>
+          <span class="info-value" id="infoAddress">위치 확인 중...</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">🌐 좌표</span>
+          <span class="info-value" id="infoCoords">-</span>
+        </div>
+      </div>
+
+      <!-- 저장 / 다시 찍기 버튼 -->
+      <div class="btn-group">
+        <button class="btn btn--success btn--large" id="saveBtn">
+          💾&nbsp; 저장 / 공유
+        </button>
+        <button class="btn btn--outline" id="retakeBtn">
+          🔄&nbsp; 다시 찍기
+        </button>
+      </div>
+
+    </div><!-- /previewSection -->
+
+  </main>
+
+  <!-- ── 푸터 ── -->
+  <footer class="footer">
+    <p>모든 데이터는 이 기기 안에서만 처리됩니다 · 개인정보 미저장</p>
+  </footer>
+
+</div><!-- /app -->
+
+<!-- 로딩 오버레이 (처리 중 표시) -->
+<div id="loadingOverlay" class="loading-overlay hidden">
+  <div class="loading-spinner"></div>
+  <p id="loadingText">처리 중...</p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

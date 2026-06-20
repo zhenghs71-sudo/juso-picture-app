@@ -1,0 +1,280 @@
+/* ============================================================
+   style.css  –  현장사진 주소표시 앱
+   모바일(iPhone) 우선 다크 테마
+   ============================================================ */
+
+/* ── 전역 리셋 ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent; /* iOS 탭 시 파란 박스 제거 */
+}
+
+/* ── CSS 변수 (색상·크기 한곳에서 관리) ── */
+:root {
+  --bg:          #0f0f1a;   /* 앱 배경 */
+  --surface:     #1a1a2e;   /* 카드 배경 */
+  --surface2:    #16213e;   /* 보조 카드 배경 */
+  --accent:      #e94560;   /* 강조 (빨강) */
+  --text:        #e0e0e0;   /* 기본 텍스트 */
+  --text-dim:    #7a7a9a;   /* 흐린 텍스트 */
+  --ok:          #4caf50;   /* 성공 초록 */
+  --err:         #f44336;   /* 오류 빨강 */
+  --warn:        #ff9800;   /* 경고 주황 */
+  --info:        #2196f3;   /* 안내 파랑 */
+  --radius:      14px;
+  --shadow:      0 4px 24px rgba(0,0,0,0.5);
+}
+
+/* ── 기본 폰트 ── */
+html {
+  font-size: 16px;
+  /* iOS Safari가 폰트 크기를 임의로 키우는 것 방지 */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue',
+               Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  /* dvh: iOS 주소창이 나타났다 사라질 때도 올바른 높이 */
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* ── 앱 전체 래퍼 ── */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  max-width: 480px;  /* 태블릿에서도 너무 넓어지지 않게 */
+  margin: 0 auto;
+  padding: 0 16px 32px;
+}
+
+/* ════════════════════════════════════
+   헤더
+   ════════════════════════════════════ */
+.header {
+  text-align: center;
+  padding: 28px 0 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  /* 그라디언트 텍스트 (흰색 → 회청색) */
+  background: linear-gradient(135deg, #ffffff 0%, #9ba8c4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header .subtitle {
+  margin-top: 5px;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+/* ════════════════════════════════════
+   메인 영역
+   ════════════════════════════════════ */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ════════════════════════════════════
+   상태 메시지 바
+   ════════════════════════════════════ */
+.status {
+  padding: 13px 16px;
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-align: center;
+  border-left: 4px solid;
+  line-height: 1.45;
+}
+
+.status--info    { background: rgba(33,150,243,.12); border-color: var(--info); }
+.status--success { background: rgba(76,175,80,.12);  border-color: var(--ok);   }
+.status--error   { background: rgba(244,67,54,.12);  border-color: var(--err);  }
+.status--warning { background: rgba(255,152,0,.12);  border-color: var(--warn); }
+
+/* ════════════════════════════════════
+   버튼
+   ════════════════════════════════════ */
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 15px 20px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.12s, transform 0.12s;
+  -webkit-appearance: none; /* iOS 기본 버튼 스타일 제거 */
+}
+
+/* 탭 피드백 */
+.btn:active {
+  opacity: 0.78;
+  transform: scale(0.975);
+}
+
+.btn--large { padding: 19px 24px; font-size: 1.1rem; }
+
+/* 빨강 주 버튼 */
+.btn--primary {
+  background: linear-gradient(135deg, #e94560, #c0392b);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(233,69,96,0.38);
+}
+
+/* 어두운 보조 버튼 */
+.btn--secondary {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+/* 초록 저장 버튼 */
+.btn--success {
+  background: linear-gradient(135deg, #27ae60, #1a6e3c);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(39,174,96,0.38);
+}
+
+/* 테두리만 있는 투명 버튼 */
+.btn--outline {
+  background: transparent;
+  color: var(--text-dim);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* ════════════════════════════════════
+   미리보기 섹션
+   ════════════════════════════════════ */
+.preview-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 캔버스를 담는 검정 박스 */
+.canvas-wrapper {
+  background: #000;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* 캔버스: CSS 폭 100%, 높이 자동 (비율 유지), 최대 높이 제한 */
+#photoCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 58vh;
+  object-fit: contain;
+}
+
+/* ════════════════════════════════════
+   정보 박스 (날짜·주소·좌표 텍스트)
+   ════════════════════════════════════ */
+.info-box {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  border: 1px solid rgba(255,255,255,0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.info-row { display: flex; flex-direction: column; gap: 2px; }
+
+.info-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.info-value {
+  font-size: 0.87rem;
+  color: var(--text);
+  line-height: 1.45;
+  word-break: break-all; /* 긴 주소 줄바꿈 */
+}
+
+/* ════════════════════════════════════
+   로딩 오버레이
+   ════════════════════════════════════ */
+.loading-overlay {
+  position: fixed;
+  inset: 0;                          /* top/right/bottom/left 모두 0 */
+  background: rgba(0,0,0,0.78);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  z-index: 9999;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* 빙글빙글 스피너 */
+.loading-spinner {
+  width: 52px;
+  height: 52px;
+  border: 4px solid rgba(255,255,255,0.15);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loading-overlay p {
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* ════════════════════════════════════
+   유틸리티
+   ════════════════════════════════════ */
+.hidden { display: none !important; }
+
+/* ════════════════════════════════════
+   푸터
+   ════════════════════════════════════ */
+.footer {
+  margin-top: auto;
+  padding: 18px 0 env(safe-area-inset-bottom); /* 홈 인디케이터 영역 확보 */
+  border-top: 1px solid rgba(255,255,255,0.06);
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
